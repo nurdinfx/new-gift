@@ -1,49 +1,12 @@
 // Wait for DOM to load
 document.addEventListener('DOMContentLoaded', () => {
   // Elements
-  const nameModal = document.getElementById('nameModal');
-  const nameInput = document.getElementById('nameInput');
-  const startBtn = document.getElementById('startBtn');
-  const recipientName = document.getElementById('recipientName');
-  const letterRecipient = document.getElementById('letterRecipient');
   const stage = document.querySelector('.stage');
   const gift = document.getElementById('gift');
   const bouquet = document.getElementById('bouquet');
   const flowers = document.getElementById('flowers');
   const letter = document.getElementById('letter');
   const hint = document.getElementById('hint');
-
-  // Check if name is already saved
-  const savedName = localStorage.getItem('giftRecipientName');
-  if (savedName) {
-    recipientName.textContent = savedName;
-    letterRecipient.textContent = savedName;
-    nameModal.classList.add('hidden');
-  }
-
-  // Handle name submission
-  startBtn.addEventListener('click', () => {
-    const name = nameInput.value.trim();
-    if (name) {
-      recipientName.textContent = name;
-      letterRecipient.textContent = name;
-      localStorage.setItem('giftRecipientName', name);
-      nameModal.classList.add('hidden');
-    } else {
-      nameInput.focus();
-      nameInput.style.borderColor = '#e34d83';
-      setTimeout(() => {
-        nameInput.style.borderColor = '#f6d18a';
-      }, 500);
-    }
-  });
-
-  // Allow Enter key to submit
-  nameInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-      startBtn.click();
-    }
-  });
 
   // Create flowers with bloom animation
   function makeFlower(x, y, size, delay = 0) {
