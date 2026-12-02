@@ -613,6 +613,7 @@ h1 .heart-beat {
 .message p.delay-8 { animation-delay: 1.6s; }
 .message p.delay-9 { animation-delay: 1.8s; }
 .message p.delay-10 { animation-delay: 2.0s; }
+.message p.delay-11 { animation-delay: 2.2s; }
 
 @keyframes fadeInUp {
   from {
